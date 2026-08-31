@@ -288,7 +288,7 @@ app.get('/api/mongo/users', requireAuth, async (req, res) => {
     logger.info('Listing MongoDB users', { userId: req.session.user.id, ip: req.ip });
     // Query admin DB to list all users across databases
     const adminDb = mongoClient.db('admin');
-    const result = await adminDb.command({ usersInfo: 1 });
+    const result = await adminDb.command({ usersInfo: { forAllDBs: true } });
     const users = result && result.users ? result.users : [];
     logger.info('MongoDB users listed successfully', { userId: req.session.user.id, userCount: users.length });
     res.json({ users });
